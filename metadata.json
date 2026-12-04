@@ -1,0 +1,6 @@
+{
+  "name": "Koto Chat",
+  "description": "An editorial kinetic chat loft with mood-synced ambient soundtracks, tactile message physics, live ink streaming, and touch aura blending.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

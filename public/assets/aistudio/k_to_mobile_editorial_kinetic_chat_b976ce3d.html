@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="linen">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KŌTO Mobile — Editorial Kinetic Chat</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Instrument Serif (Regular & Italic) + Plus Jakarta Sans (400, 500, 600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       4 MOOD-SYNCED EDITORIAL THEMES
+       ========================================================================== */
+    :root,
+    [data-theme="linen"] {
+      --bg-outer: #E8E3DA;
+      --bg: #F7F4EE;
+      --surface: rgba(253, 251, 247, 0.86);
+      --surface-solid: #FDFBF7;
+      --ink: #1C1A17;
+      --ink-muted: #787268;
+      --accent: #C8684B;
+      --accent-rgb: 200, 104, 75;
+      --friend-rgb: 145, 114, 102;
+      --border: rgba(28, 26, 23, 0.09);
+      --bubble-me: rgba(200, 104, 75, 0.11);
+      --bubble-me-border: rgba(200, 104, 75, 0.24);
+      --bubble-them: rgba(255, 255, 255, 0.72);
+      --bubble-them-border: rgba(28, 26, 23, 0.08);
+      --orb-a: rgba(200, 104, 75, 0.14);
+      --orb-b: rgba(212, 168, 120, 0.12);
+      --btn-ink: #FDFBF7;
+    }
+
+    [data-theme="midnight"] {
+      --bg-outer: #08090F;
+      --bg: #11121A;
+      --surface: rgba(22, 24, 34, 0.84);
+      --surface-solid: #161822;
+      --ink: #F2EFE9;
+      --ink-muted: #8E90A0;
+      --accent: #D9AD63;
+      --accent-rgb: 217, 173, 99;
+      --friend-rgb: 138, 149, 235;
+      --border: rgba(242, 239, 233, 0.10);
+      --bubble-me: rgba(217, 173, 99, 0.14);
+      --bubble-me-border: rgba(217, 173, 99, 0.28);
+      --bubble-them: rgba(255, 255, 255, 0.05);
+      --bubble-them-border: rgba(242, 239, 233, 0.08);
+      --orb-a: rgba(217, 173, 99, 0.15);
+      --orb-b: rgba(110, 120, 210, 0.14);
+      --btn-ink: #11121A;
+    }
+
+    [data-theme="matcha"] {
+      --bg-outer: #DDE4DC;
+      --bg: #EDF2EC;
+      --surface: rgba(246, 249, 245, 0.86);
+      --surface-solid: #F6F9F5;
+      --ink: #1B261E;
+      --ink-muted: #647468;
+      --accent: #5B7A5E;
+      --accent-rgb: 91, 122, 94;
+      --friend-rgb: 120, 154, 138;
+      --border: rgba(27, 38, 30, 0.09);
+      --bubble-me: rgba(91, 122, 94, 0.12);
+      --bubble-me-border: rgba(91, 122, 94, 0.26);
+      --bubble-them: rgba(255, 255, 255, 0.72);
+      --bubble-them-border: rgba(27, 38, 30, 0.08);
+      --orb-a: rgba(91, 122, 94, 0.15);
+      --orb-b: rgba(140, 176, 152, 0.13);
+      --btn-ink: #F6F9F5;
+    }
+
+    [data-theme="dusk"] {
+      --bg-outer: #E4D7D4;
+      --bg: #F3EAE8;
+      --surface: rgba(250, 245, 244, 0.86);
+      --surface-solid: #FAF5F4;
+      --ink: #261B19;
+      --ink-muted: #7F6C68;
+      --accent: #A85D5D;
+      --accent-rgb: 168, 93, 93;
+      --friend-rgb: 184, 126, 138;
+      --border: rgba(38, 27, 25, 0.09);
+      --bubble-me: rgba(168, 93, 93, 0.12);
+      --bubble-me-border: rgba(168, 93, 93, 0.26);
+      --bubble-them: rgba(255, 255, 255, 0.72);
+      --bubble-them-border: rgba(38, 27, 25, 0.08);
+      --orb-a: rgba(168, 93, 93, 0.15);
+      --orb-b: rgba(210, 148, 138, 0.13);
+      --btn-ink: #FAF5F4;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea, .selectable {
+      user-select: text;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--ink);
+      margin: 0;
+      overflow: hidden;
+      transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1), color 0.75s ease;
+    }
+
+    .font-serif-ed {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+
+    /* Mobile Viewport Frame */
+    .phone-frame {
+      background-color: var(--bg);
+      border-color: var(--border);
+      transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.6s ease;
+    }
+
+    /* Subtle Paper-Grain Texture Overlay */
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      opacity: 0.036;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Subtle Audio-Reactive Ambient Glow Orbs */
+    .ambient-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(52px);
+      pointer-events: none;
+      transition: background 0.9s ease, transform 0.6s ease, opacity 0.6s ease;
+      z-index: 0;
+    }
+
+    /* Custom Minimal Scrollbar */
+    .koto-scroll::-webkit-scrollbar {
+      width: 3px;
+    }
+    .koto-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .koto-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 99px;
+    }
+
+    /* ==========================================================================
+       KINETIC MESSAGE & MICRO-UX ANIMATIONS
+       ========================================================================== */
+    @keyframes msgGlide {
+      0% { opacity: 0; transform: translateY(12px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-glide {
+      animation: msgGlide 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes msgSlam {
+      0% { opacity: 0; transform: translateY(-26px) scale(1.13); }
+      55% { opacity: 1; transform: translateY(5px) scale(0.96); }
+      82% { transform: translateY(-2px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-slam {
+      animation: msgSlam 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes canvasRecoil {
+      0% { transform: translateY(0); }
+      32% { transform: translateY(7px); }
+      68% { transform: translateY(-2px); }
+      100% { transform: translateY(0); }
+    }
+    .canvas-recoil {
+      animation: canvasRecoil 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Whisper Frosted Blur */
+    .whisper-veil {
+      filter: blur(5.5px);
+      opacity: 0.6;
+      transition: filter 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, text-shadow 0.55s ease;
+    }
+    .whisper-revealed .whisper-veil {
+      filter: blur(0px);
+      opacity: 1;
+      text-shadow: 0 0 18px rgba(var(--accent-rgb), 0.25);
+    }
+
+    /* Resonate Staggered Character Kinetic Wave */
+    @keyframes resonateChar {
+      0% { opacity: 0; transform: translateY(9px) scale(0.92); filter: blur(2.5px); }
+      55% { opacity: 1; transform: translateY(-3px) scale(1.04); color: var(--accent); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) scale(1); color: inherit; }
+    }
+    .res-char {
+      display: inline-block;
+      opacity: 0;
+      animation: resonateChar 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Double-Tap Luminous Ink Shimmer Reaction */
+    .shimmer-veil {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 18%, rgba(var(--accent-rgb), 0.38) 50%, transparent 82%);
+      transform: translateX(-125%);
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-125%); }
+      100% { transform: translateX(125%); }
+    }
+    .shimmer-run {
+      animation: shimmerSweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes reactionPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.025) translateY(-2px); }
+      100% { transform: scale(1); }
+    }
+    .anim-react {
+      animation: reactionPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Equalizer Bars */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqBounce 1.05s ease-in-out infinite;
+    }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.32);
+    }
+
+    /* Presence Knock Ripple */
+    @keyframes knockRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .knock-ripple {
+      position: absolute;
+      inset: -2px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--accent);
+      pointer-events: none;
+      animation: knockRing 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Live Ink Cursor */
+    @keyframes inkBlink {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+    .ink-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--accent);
+      vertical-align: -2px;
+      margin-left: 3px;
+      border-radius: 2px;
+      animation: inkBlink 0.8s ease-in-out infinite;
+    }
+
+    /* Gesture HUD Pop */
+    @keyframes hudPop {
+      0% { opacity: 0; transform: scale(0.86) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .hud-pop {
+      animation: hudPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Toast */
+    @keyframes toastIn {
+      0% { opacity: 0; transform: translate(-50%, -8px); }
+      100% { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-anim {
+      animation: toastIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="h-[100dvh] w-screen flex items-center justify-center sm:p-4">
+
+  <!-- ========================================================================
+       RESPONSIVE MOBILE VIEWPORT FRAME (Full-screen on mobile, phone on desktop)
+       ======================================================================== -->
+  <div id="phoneFrame" class="phone-frame relative w-full h-full sm:w-[412px] sm:h-[852px] sm:max-h-[94vh] sm:rounded-[40px] sm:border sm:shadow-[0_28px_80px_-16px_rgba(0,0,0,0.28)] flex flex-col overflow-hidden">
+
+    <!-- Subtle Paper-Grain Texture Overlay -->
+    <div class="paper-grain"></div>
+
+    <!-- Ambient Audio-Reactive Background Orbs -->
+    <div id="orbTop" class="ambient-glow w-72 h-72 -top-20 -right-16" style="background: radial-gradient(circle, var(--orb-a) 0%, transparent 70%);"></div>
+    <div id="orbBottom" class="ambient-glow w-80 h-80 -bottom-24 -left-16" style="background: radial-gradient(circle, var(--orb-b) 0%, transparent 70%);"></div>
+
+    <!-- 60fps Touch Aura & Blend Canvas -->
+    <canvas id="auraCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <!-- Floating Toast Slot -->
+    <div id="toastSlot" class="absolute top-[118px] left-1/2 -translate-x-1/2 z-40 pointer-events-none"></div>
+
+    <!-- ======================================================================
+         TOP HEADER: EDITORIAL ROOM TITLE, PRESENCE BAR & AMBIENT SOUNDTRACK PILL
+         ====================================================================== -->
+    <header class="relative z-20 px-4 pt-3.5 pb-2.5 border-b backdrop-blur-xl transition-colors duration-700" style="background: var(--surface); border-color: var(--border);">
+      <!-- Row 1: Editorial Title + Presence Dots (Maya & Aarav) -->
+      <div class="flex items-center justify-between mb-2.5">
+        <div class="flex items-baseline gap-2">
+          <h1 class="font-serif-ed text-[25px] tracking-[0.14em] leading-none">KŌTO</h1>
+          <span class="font-serif-ed italic text-[14px] opacity-60">the quiet loft</span>
+        </div>
+
+        <!-- Minimalist Presence Dots (Double-tap to Knock) -->
+        <div class="flex items-center gap-1.5">
+          <button onclick="handlePresenceTap('maya', this)" class="relative flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full border transition-colors hover:border-[var(--accent)]" style="border-color: var(--border); background: var(--surface-solid);" title="Double-tap to Knock Maya">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-45" style="background: var(--accent);"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2" style="background: var(--accent);"></span>
+            </span>
+            <span class="text-[11px] font-medium">Maya</span>
+          </button>
+
+          <button onclick="handlePresenceTap('aarav', this)" class="relative flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full border transition-colors hover:border-[var(--accent)]" style="border-color: var(--border); background: var(--surface-solid);" title="Double-tap to Knock Aarav">
+            <span class="w-2 h-2 rounded-full opacity-80" style="background: rgb(var(--friend-rgb));"></span>
+            <span class="text-[11px] font-medium">Aarav</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Compact Ambient Pill (Audio + Theme Switcher) + Friend Aura Toggle -->
+      <div class="flex items-center justify-between gap-2">
+        <!-- Ambient Soundtrack & Theme Pill -->
+        <div class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border min-w-0 flex-1" style="border-color: var(--border); background: var(--surface-solid);">
+          <button id="audioPlayBtn" onclick="toggleAudio()" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform active:scale-90" style="background: rgba(var(--accent-rgb), 0.14); color: var(--accent);" aria-label="Play or pause ambient soundtrack">
+            <svg id="iconPlay" class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="iconPause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+
+          <!-- Minimal Equalizer Bars -->
+          <div id="eqBars" class="eq-paused flex items-end gap-[2px] h-3 shrink-0">
+            <span class="eq-bar w-[2px] h-full rounded-full" style="background: var(--accent); animation-delay: 0ms;"></span>
+            <span class="eq-bar w-[2px] h-full rounded-full" style="background: var(--accent); animation-delay: 190ms;"></span>
+            <span class="eq-bar w-[2px] h-full rounded-full" style="background: var(--accent); animation-delay: 360ms;"></span>
+            <span class="eq-bar w-[2px] h-full rounded-full" style="background: var(--accent); animation-delay: 120ms;"></span>
+          </div>
+
+          <!-- Clickable Theme / Track Switcher -->
+          <button onclick="cycleTheme()" class="flex items-center justify-between gap-1.5 min-w-0 flex-1 text-left group" title="Switch ambient theme & soundtrack">
+            <div class="min-w-0 truncate">
+              <span id="themeNameLabel" class="text-[11px] font-medium">Warm Linen</span>
+              <span class="text-[10px] opacity-45 mx-1">·</span>
+              <span id="trackNameLabel" class="font-serif-ed italic text-[13px] opacity-75">Vinyl Keys</span>
+            </div>
+            <svg class="w-3 h-3 opacity-45 group-hover:opacity-90 shrink-0 transition-opacity" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"/></svg>
+          </button>
+        </div>
+
+        <!-- Friend Aura Toggle Button -->
+        <button id="friendAuraBtn" onclick="toggleFriendAura()" class="shrink-0 px-2.5 py-1.5 rounded-full border text-[10px] font-medium tracking-wide transition-all flex items-center gap-1.5" style="border-color: var(--border); background: var(--surface-solid);" title="Place Maya's pulsing aura on canvas to test Aura Blend">
+          <span id="friendAuraDot" class="w-1.5 h-1.5 rounded-full transition-opacity" style="background: var(--accent); opacity: 0.45;"></span>
+          <span>Friend Aura</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         CHAT CANVAS (HOLD EMPTY SPACE FOR TOUCH AURA · SWIPE RIGHT TO REPLY)
+         ====================================================================== -->
+    <main id="chatStage" class="relative z-20 flex-1 flex flex-col min-h-0 overflow-hidden">
+      <div id="messageStream" class="koto-scroll flex-1 overflow-y-auto px-4 py-5 space-y-4 relative">
+        <!-- Pre-populated editorial hangout messages rendered by JS -->
+      </div>
+
+      <!-- Live Ink Real-Time Word-by-Word Preview -->
+      <div id="liveInkPreview" class="hidden px-4 pb-2.5">
+        <div class="inline-flex flex-col max-w-[84%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm border backdrop-blur-md" style="background: var(--bubble-them); border-color: var(--bubble-them-border);">
+          <div class="flex items-center gap-1.5 mb-0.5">
+            <span id="liveInkName" class="font-serif-ed italic text-[13px]" style="color: var(--accent);">Maya</span>
+            <span class="text-[9px] uppercase tracking-[0.14em] opacity-45">live ink</span>
+          </div>
+          <p class="text-[13.5px] leading-relaxed">
+            <span id="liveInkWords"></span><span class="ink-cursor"></span>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         BOTTOM COMPOSER: REPLY BAR, TONE CHIPS, LIVE INK & KINETIC SEND
+         ====================================================================== -->
+    <footer class="relative z-20 px-3.5 pt-2 pb-3 border-t backdrop-blur-xl transition-colors duration-700" style="background: var(--surface); border-color: var(--border);">
+
+      <!-- Quoted Reply Bar (Appears when Swiping Right on a message) -->
+      <div id="replyBar" class="hidden mb-2 px-3 py-2 rounded-xl border-l-2 flex items-center justify-between gap-2 text-xs" style="background: var(--surface-solid); border-left-color: var(--accent); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+        <div class="min-w-0">
+          <div class="text-[10px] uppercase tracking-[0.12em] opacity-55">Replying to <span id="replyAuthor" class="font-semibold">Maya</span></div>
+          <p id="replySnippet" class="truncate opacity-80 mt-0.5 text-[12px]"></p>
+        </div>
+        <button onclick="clearReply()" class="p-1 rounded-full opacity-55 hover:opacity-100" aria-label="Cancel reply">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Directional Gesture HUD (Appears while Holding Send) -->
+      <div id="gestureHud" class="hidden absolute -top-32 right-3.5 z-30 pointer-events-none">
+        <div class="hud-pop flex flex-col items-end gap-1.5">
+          <div id="hudSlam" class="px-3 py-1 rounded-full text-[11px] font-medium border backdrop-blur-xl transition-all duration-150 flex items-center gap-1.5 shadow-md" style="background: var(--surface-solid); border-color: var(--border);">
+            <span>↑</span><span>Slam</span>
+          </div>
+          <div id="hudResonate" class="mr-7 px-3 py-1 rounded-full text-[11px] font-serif-ed italic text-[14px] border backdrop-blur-xl transition-all duration-150 flex items-center gap-1.5 shadow-md" style="background: var(--surface-solid); border-color: var(--border);">
+            <span>↖</span><span>Resonate</span>
+          </div>
+          <div id="hudWhisper" class="mr-12 px-3 py-1 rounded-full text-[11px] font-medium border backdrop-blur-xl transition-all duration-150 flex items-center gap-1.5 shadow-md" style="background: var(--surface-solid); border-color: var(--border);">
+            <span>←</span><span>Whisper</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick-Tap Tone Selector Chips + Live Ink Toggle -->
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-1 overflow-x-auto">
+          <button onclick="selectToneChip('normal')" data-tone="normal" class="tone-chip px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all">Normal</button>
+          <button onclick="selectToneChip('slam')" data-tone="slam" class="tone-chip px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all">Slam</button>
+          <button onclick="selectToneChip('whisper')" data-tone="whisper" class="tone-chip px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all">Whisper</button>
+          <button onclick="selectToneChip('resonate')" data-tone="resonate" class="tone-chip px-2.5 py-1 rounded-full text-[11px] font-serif-ed italic text-[13px] border transition-all">Resonate</button>
+        </div>
+
+        <!-- Live Ink Toggle -->
+        <button id="liveInkBtn" onclick="toggleLiveInk()" class="shrink-0 px-2.5 py-1 rounded-full border text-[10px] uppercase tracking-[0.1em] font-medium transition-all flex items-center gap-1.5" title="Toggle real-time word-by-word Live Ink replies">
+          <span id="liveInkDot" class="w-1.5 h-1.5 rounded-full"></span>
+          <span>Live Ink</span>
+        </button>
+      </div>
+
+      <!-- Input Field + Kinetic Send Button -->
+      <div class="flex items-center gap-2">
+        <input
+          id="messageInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Write something unhurried..."
+          class="flex-1 h-10 px-4 rounded-2xl border text-[13.5px] outline-none transition-colors"
+          style="background: var(--surface-solid); border-color: var(--border); color: var(--ink);"
+        />
+
+        <!-- Kinetic Send Button -->
+        <button
+          id="sendBtn"
+          type="button"
+          class="shrink-0 w-10 h-10 rounded-2xl flex items-center justify-center transition-transform duration-150 active:scale-95 touch-none select-none shadow-sm"
+          style="background: var(--accent); color: var(--btn-ink);"
+          aria-label="Send message"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5L12 3m0 0l7.5 7.5M12 3v18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Subtle Micro-Hint -->
+      <div class="mt-1.5 text-center text-[9.5px] opacity-45 tracking-wide truncate">
+        Hold Send: ↑ Slam · ← Whisper · ↖/2x Resonate · Swipe → Reply · Hold BG: Aura
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION SCRIPT: WEB AUDIO, 60FPS AURAS, KINETIC SEND & MICRO-UX
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. THEMES & INITIAL STATE
+       ------------------------------------------------------------------------ */
+    const THEMES = [
+      { id: 'linen',    name: 'Warm Linen',   track: 'Vinyl Keys',     bpm: 68, rgb: [200, 104, 75],  friendRgb: [145, 114, 102] },
+      { id: 'midnight', name: 'Midnight Ink', track: 'Midnight Lo-Fi', bpm: 74, rgb: [217, 173, 99],  friendRgb: [138, 149, 235] },
+      { id: 'matcha',   name: 'Matcha Mist',  track: 'Rainy Window',   bpm: 60, rgb: [91, 122, 94],   friendRgb: [120, 154, 138] },
+      { id: 'dusk',     name: 'Dusk Clay',    track: 'Velvet Synth',   bpm: 80, rgb: [168, 93, 93],   friendRgb: [184, 126, 138] }
+    ];
+
+    const state = {
+      themeIdx: 0,
+      isPlaying: false,
+      selectedTone: 'normal',
+      liveInk: true,
+      replyTo: null,
+      friendAuraOn: false,
+      messages: [
+        {
+          id: 'm1',
+          sender: 'maya',
+          name: 'Maya',
+          mode: 'normal',
+          text: 'Put the kettle on and opened the window. The evening air finally cooled down.',
+          time: '9:14 PM',
+          revealed: true,
+          reacted: false
+        },
+        {
+          id: 'm2',
+          sender: 'aarav',
+          name: 'Aarav',
+          mode: 'whisper',
+          text: 'Quietly replaying that vinyl loop from last Sunday—still my favorite.',
+          time: '9:16 PM',
+          revealed: false,
+          reacted: false
+        },
+        {
+          id: 'm3',
+          sender: 'maya',
+          name: 'Maya',
+          mode: 'resonate',
+          text: 'Some rooms feel less like an app and more like a table by the window.',
+          time: '9:18 PM',
+          revealed: true,
+          reacted: true
+        },
+        {
+          id: 'm4',
+          sender: 'me',
+          name: 'You',
+          mode: 'normal',
+          text: 'Tap Play in the ambient pill above—or hold the empty canvas to leave an aura.',
+          time: '9:20 PM',
+          revealed: true,
+          reacted: false
+        }
+      ]
+    };
+
+    /* ------------------------------------------------------------------------
+       2. REAL-TIME WEB AUDIO API SOUNDTRACK & TACTILE SFX ENGINE
+       ------------------------------------------------------------------------ */
+    const AudioEngine = {
+      ctx: null,
+      master: null,
+      nodes: [],
+      timers: [],
+      auraOsc: null,
+      auraGain: null,
+      energy: 0,
+
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AC();
+          this.master = this.ctx.createGain();
+          this.master.gain.value = 0.26;
+          this.master.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      stopTrack() {
+        this.timers.forEach(t => clearInterval(t));
+        this.timers = [];
+        this.nodes.forEach(n => {
+          try { if (n.stop) n.stop(); n.disconnect(); } catch (e) {}
+        });
+        this.nodes = [];
+      },
+
+      playTrack(themeId) {
+        this.init();
+        this.stopTrack();
+
+        if (themeId === 'linen') {
+          // Vinyl Keys: gentle vinyl crackle + warm felt-piano chords
+          const chords = [
+            [261.63, 329.63, 392.00, 493.88], // Cmaj7
+            [220.00, 261.63, 329.63, 392.00], // Am7
+            [174.61, 220.00, 261.63, 329.63], // Fmaj7
+            [196.00, 246.94, 293.66, 392.00]  // G6
+          ];
+          let idx = 0;
+          const playKeys = () => {
+            if (!state.isPlaying) return;
+            const now = this.ctx.currentTime;
+            const chord = chords[idx++ % chords.length];
+            this.energy = 0.9;
+            chord.forEach((f, i) => {
+              const osc = this.ctx.createOscillator();
+              const filter = this.ctx.createBiquadFilter();
+              const g = this.ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(f, now + i * 0.04);
+              filter.type = 'lowpass';
+              filter.frequency.value = 720;
+              g.gain.setValueAtTime(0.001, now + i * 0.04);
+              g.gain.exponentialRampToValueAtTime(0.075, now + i * 0.04 + 0.12);
+              g.gain.exponentialRampToValueAtTime(0.0008, now + 3.4);
+              osc.connect(filter).connect(g).connect(this.master);
+              osc.start(now + i * 0.04);
+              osc.stop(now + 3.5);
+            });
+          };
+          playKeys();
+          this.timers.push(setInterval(playKeys, 3600));
+
+          // Soft vinyl crackle pops
+          this.timers.push(setInterval(() => {
+            if (!state.isPlaying) return;
+            const buf = this.ctx.createBuffer(1, 220, this.ctx.sampleRate);
+            const d = buf.getChannelData(0);
+            for (let i = 0; i < 220; i++) {
+              d[i] = (Math.random() > 0.965 ? (Math.random() * 2 - 1) : 0) * Math.exp(-i / 55);
+            }
+            const src = this.ctx.createBufferSource();
+            src.buffer = buf;
+            const hp = this.ctx.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.value = 1900;
+            const g = this.ctx.createGain();
+            g.gain.value = 0.18;
+            src.connect(hp).connect(g).connect(this.master);
+            src.start();
+          }, 260));
+        }
+
+        else if (themeId === 'midnight') {
+          // Midnight Lo-Fi: lush Rhodes-like minor7 chords
+          const chords = [
+            [220.00, 261.63, 329.63, 392.00],
+            [174.61, 220.00, 261.63, 329.63],
+            [196.00, 246.94, 293.66, 349.23],
+            [164.81, 196.00, 246.94, 293.66]
+          ];
+          let idx = 0;
+          const playChord = () => {
+            if (!state.isPlaying) return;
+            const now = this.ctx.currentTime;
+            const notes = chords[idx++ % chords.length];
+            this.energy = 1.0;
+            notes.forEach((f, i) => {
+              const osc = this.ctx.createOscillator();
+              const filter = this.ctx.createBiquadFilter();
+              const g = this.ctx.createGain();
+              osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+              osc.frequency.setValueAtTime(f, now);
+              filter.type = 'lowpass';
+              filter.frequency.value = 680;
+              g.gain.setValueAtTime(0.001, now);
+              g.gain.exponentialRampToValueAtTime(0.08, now + 0.35);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 3.0);
+              osc.connect(filter).connect(g).connect(this.master);
+              osc.start(now);
+              osc.stop(now + 3.1);
+            });
+          };
+          playChord();
+          this.timers.push(setInterval(playChord, 3150));
+        }
+
+        else if (themeId === 'matcha') {
+          // Rainy Window: soft filtered pink-noise rain + gentle distant chime
+          const size = this.ctx.sampleRate * 2;
+          const buf = this.ctx.createBuffer(1, size, this.ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < size; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + w * 0.029;
+            b1 = 0.985 * b1 + w * 0.032;
+            b2 = 0.950 * b2 + w * 0.048;
+            d[i] = (b0 + b1 + b2 + w * 0.015) * 1.4;
+          }
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 640;
+          bp.Q.value = 0.55;
+          const g = this.ctx.createGain();
+          g.gain.value = 0.25;
+          src.connect(bp).connect(g).connect(this.master);
+          src.start();
+          this.nodes.push(src, bp, g);
+
+          const chimes = [523.25, 587.33, 659.25, 783.99];
+          const playDrop = () => {
+            if (!state.isPlaying) return;
+            const now = this.ctx.currentTime;
+            this.energy = 0.7;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = chimes[Math.floor(Math.random() * chimes.length)];
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.5);
+            osc.connect(gain).connect(this.master);
+            osc.start(now);
+            osc.stop(now + 2.6);
+          };
+          playDrop();
+          this.timers.push(setInterval(playDrop, 3500));
+        }
+
+        else if (themeId === 'dusk') {
+          // Velvet Synth: warm analog pad drone + soft shimmer
+          [110, 164.81, 220].forEach(f => {
+            const osc = this.ctx.createOscillator();
+            const lp = this.ctx.createBiquadFilter();
+            const g = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.value = f;
+            lp.type = 'lowpass';
+            lp.frequency.value = 250;
+            g.gain.value = 0.04;
+            osc.connect(lp).connect(g).connect(this.master);
+            osc.start();
+            this.nodes.push(osc, lp, g);
+          });
+
+          const arp = [329.63, 392.00, 493.88, 587.33, 493.88];
+          let step = 0;
+          const playShimmer = () => {
+            if (!state.isPlaying) return;
+            const now = this.ctx.currentTime;
+            this.energy = 0.85;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = arp[step++ % arp.length];
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.exponentialRampToValueAtTime(0.055, now + 0.07);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 1.25);
+            osc.connect(g).connect(this.master);
+            osc.start(now);
+            osc.stop(now + 1.3);
+          };
+          playShimmer();
+          this.timers.push(setInterval(playShimmer, 820));
+        }
+      },
+
+      // Tactile SFX: Lift-off pop/whoosh
+      playLiftOff() {
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(g).connect(this.master);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      },
+
+      // Tactile SFX: Deep bassy Slam thud
+      playSlam() {
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.22);
+        g.gain.setValueAtTime(0.55, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(g).connect(this.master);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      },
+
+      // Tactile SFX: Soft airy chime for Whisper / Resonate / Reaction / Blend
+      playChime(freq = 659.25) {
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(0.12, now + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.72);
+        osc.connect(g).connect(this.master);
+        osc.start(now);
+        osc.stop(now + 0.75);
+      },
+
+      // Tactile SFX: Crisp double wood-tap Knock
+      playKnock() {
+        this.init();
+        [0, 0.14].forEach(offset => {
+          const now = this.ctx.currentTime + offset;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(250, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.055);
+          g.gain.setValueAtTime(0.32, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+          osc.connect(g).connect(this.master);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        });
+      },
+
+      startAuraHum() {
+        this.init();
+        this.stopAuraHum();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(124, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(0.1, now + 0.35);
+        osc.connect(g).connect(this.master);
+        osc.start(now);
+        this.auraOsc = osc;
+        this.auraGain = g;
+      },
+
+      stopAuraHum() {
+        if (this.auraGain && this.ctx) {
+          const now = this.ctx.currentTime;
+          try {
+            this.auraGain.gain.cancelScheduledValues(now);
+            this.auraGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.25);
+            this.auraOsc.stop(now + 0.28);
+          } catch (e) {}
+        }
+        this.auraOsc = null;
+        this.auraGain = null;
+      }
+    };
+
+    /* ------------------------------------------------------------------------
+       3. 60FPS TOUCH AURA, AURA BLEND & AUDIO-REACTIVE GLOW LOOP
+       ------------------------------------------------------------------------ */
+    const auraCanvas = document.getElementById('auraCanvas');
+    const ctx = auraCanvas.getContext('2d');
+    const orbTop = document.getElementById('orbTop');
+    const orbBottom = document.getElementById('orbBottom');
+    let cw = 0, ch = 0;
+
+    const userAura = { active: false, x: 0, y: 0, r: 0, target: 112 };
+    const friendAura = { active: false, x: 0, y: 0, r: 0, target: 108 };
+    let blendTriggered = false;
+
+    function resizeAuraCanvas() {
+      const rect = auraCanvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      cw = rect.width;
+      ch = rect.height;
+      auraCanvas.width = cw * dpr;
+      auraCanvas.height = ch * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (friendAura.active && (friendAura.x === 0 || friendAura.x > cw)) {
+        friendAura.x = cw * 0.56;
+        friendAura.y = ch * 0.44;
+      }
+    }
+
+    function animateCanvas(t) {
+      ctx.clearRect(0, 0, cw, ch);
+      const theme = THEMES[state.themeIdx];
+
+      // Subtle audio-reactive breathing on background orbs
+      AudioEngine.energy *= 0.94;
+      if (state.isPlaying) {
+        const breath = 1 + Math.sin(t * 0.002 * (theme.bpm / 68)) * 0.08 + AudioEngine.energy * 0.1;
+        orbTop.style.transform = `scale(${breath.toFixed(3)})`;
+        orbBottom.style.transform = `scale(${(2 - breath * 0.94).toFixed(3)})`;
+      } else {
+        orbTop.style.transform = 'scale(1)';
+        orbBottom.style.transform = 'scale(1)';
+      }
+
+      // Friend Aura (Maya)
+      if (friendAura.active) {
+        friendAura.r += (friendAura.target - friendAura.r) * 0.08;
+      } else {
+        friendAura.r *= 0.86;
+      }
+      if (friendAura.r > 2) {
+        drawConcentricAura(friendAura.x, friendAura.y, friendAura.r * (1 + Math.sin(t * 0.0035) * 0.07), theme.friendRgb, 0.34);
+      }
+
+      // User Touch Aura
+      if (userAura.active) {
+        userAura.r += (userAura.target - userAura.r) * 0.12;
+      } else {
+        userAura.r *= 0.86;
+      }
+      if (userAura.r > 2) {
+        drawConcentricAura(userAura.x, userAura.y, userAura.r * (1 + Math.sin(t * 0.0045) * 0.07), theme.rgb, 0.38);
+      }
+
+      // Aura Blend Detection
+      if (userAura.active && friendAura.active) {
+        const dist = Math.hypot(userAura.x - friendAura.x, userAura.y - friendAura.y);
+        if (dist < 130) {
+          const mx = (userAura.x + friendAura.x) / 2;
+          const my = (userAura.y + friendAura.y) / 2;
+          const merged = [
+            Math.round((theme.rgb[0] + theme.friendRgb[0]) / 2),
+            Math.round((theme.rgb[1] + theme.friendRgb[1]) / 2),
+            Math.round((theme.rgb[2] + theme.friendRgb[2]) / 2)
+          ];
+          drawConcentricAura(mx, my, 150, merged, 0.42);
+
+          if (!blendTriggered) {
+            blendTriggered = true;
+            AudioEngine.playChime(587.33);
+            setTimeout(() => AudioEngine.playChime(880.0), 110);
+            if (navigator.vibrate) navigator.vibrate([18, 40, 22]);
+            showToast('Aura Blend with Maya ✨');
+            scheduleFriendReply('blend');
+          }
+        } else {
+          blendTriggered = false;
+        }
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    function drawConcentricAura(x, y, radius, rgb, alpha) {
+      const grad = ctx.createRadialGradient(x, y, radius * 0.06, x, y, radius);
+      grad.addColorStop(0, `rgba(${rgb.join(',')}, ${alpha})`);
+      grad.addColorStop(0.55, `rgba(${rgb.join(',')}, ${alpha * 0.32})`);
+      grad.addColorStop(1, `rgba(${rgb.join(',')}, 0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Delicate concentric ink ring
+      ctx.strokeStyle = `rgba(${rgb.join(',')}, ${alpha * 0.55})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(x, y, radius * 0.62, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    /* ------------------------------------------------------------------------
+       4. TOUCH AURA ON EMPTY CANVAS + FRIEND AURA TOGGLE
+       ------------------------------------------------------------------------ */
+    const messageStream = document.getElementById('messageStream');
+    let bgHoldTimer = null;
+
+    messageStream.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.msg-bubble, button')) return;
+      const rect = auraCanvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      bgHoldTimer = setTimeout(() => {
+        userAura.active = true;
+        userAura.x = x;
+        userAura.y = y;
+        AudioEngine.startAuraHum();
+        if (navigator.vibrate) navigator.vibrate(15);
+      }, 150);
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!userAura.active) return;
+      const rect = auraCanvas.getBoundingClientRect();
+      userAura.x = e.clientX - rect.left;
+      userAura.y = e.clientY - rect.top;
+    });
+
+    window.addEventListener('pointerup', () => {
+      clearTimeout(bgHoldTimer);
+      if (userAura.active) {
+        userAura.active = false;
+        AudioEngine.stopAuraHum();
+      }
+    });
+
+    function toggleFriendAura() {
+      state.friendAuraOn = !state.friendAuraOn;
+      friendAura.active = state.friendAuraOn;
+      const btn = document.getElementById('friendAuraBtn');
+      const dot = document.getElementById('friendAuraDot');
+
+      if (state.friendAuraOn) {
+        friendAura.x = cw * (0.34 + Math.random() * 0.32);
+        friendAura.y = ch * (0.36 + Math.random() * 0.24);
+        friendAura.r = 10;
+        blendTriggered = false;
+        btn.style.borderColor = 'var(--accent)';
+        dot.style.opacity = '1';
+        showToast('Maya’s aura is glowing — hold near it to blend');
+      } else {
+        btn.style.borderColor = 'var(--border)';
+        dot.style.opacity = '0.45';
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       5. THEME & AMBIENT SOUNDTRACK CONTROLS
+       ------------------------------------------------------------------------ */
+    function toggleAudio() {
+      state.isPlaying = !state.isPlaying;
+      document.getElementById('iconPlay').classList.toggle('hidden', state.isPlaying);
+      document.getElementById('iconPause').classList.toggle('hidden', !state.isPlaying);
+      document.getElementById('eqBars').classList.toggle('eq-paused', !state.isPlaying);
+
+      const theme = THEMES[state.themeIdx];
+      if (state.isPlaying) {
+        AudioEngine.playTrack(theme.id);
+        showToast(`Playing ${theme.track}`);
+      } else {
+        AudioEngine.stopTrack();
+      }
+    }
+
+    function cycleTheme() {
+      state.themeIdx = (state.themeIdx + 1) % THEMES.length;
+      const theme = THEMES[state.themeIdx];
+      document.documentElement.setAttribute('data-theme', theme.id);
+      document.getElementById('themeNameLabel').textContent = theme.name;
+      document.getElementById('trackNameLabel').textContent = theme.track;
+
+      if (state.isPlaying) {
+        AudioEngine.playTrack(theme.id);
+      }
+      showToast(`${theme.name} · ${theme.track}`);
+    }
+
+    /* ------------------------------------------------------------------------
+       6. PRESENCE BAR DOUBLE-TAP KNOCK
+       ------------------------------------------------------------------------ */
+    let lastKnockTap = { id: null, time: 0 };
+
+    function handlePresenceTap(friendId, btnEl) {
+      const now = Date.now();
+      if (lastKnockTap.id === friendId && now - lastKnockTap.time < 420) {
+        lastKnockTap = { id: null, time: 0 };
+        AudioEngine.playKnock();
+        if (navigator.vibrate) navigator.vibrate([24, 65, 24]);
+
+        const ring = document.createElement('span');
+        ring.className = 'knock-ripple';
+        btnEl.appendChild(ring);
+        setTimeout(() => ring.remove(), 760);
+
+        const name = friendId === 'maya' ? 'Maya' : 'Aarav';
+        showToast(`Knocked ${name}`);
+        scheduleFriendReply('knock', name);
+      } else {
+        lastKnockTap = { id: friendId, time: now };
+        showToast('Tap once more to Knock');
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       7. QUICK-TAP TONE CHIPS & KINETIC SEND GESTURES
+       ------------------------------------------------------------------------ */
+    const sendBtn = document.getElementById('sendBtn');
+    const messageInput = document.getElementById('messageInput');
+    const gestureHud = document.getElementById('gestureHud');
+    const hudSlam = document.getElementById('hudSlam');
+    const hudWhisper = document.getElementById('hudWhisper');
+    const hudResonate = document.getElementById('hudResonate');
+
+    function selectToneChip(tone) {
+      state.selectedTone = tone;
+      document.querySelectorAll('.tone-chip').forEach(btn => {
+        const active = btn.dataset.tone === tone;
+        btn.style.backgroundColor = active ? 'var(--ink)' : 'transparent';
+        btn.style.color = active ? 'var(--bg)' : 'var(--ink)';
+        btn.style.borderColor = active ? 'var(--ink)' : 'var(--border)';
+      });
+
+      const hints = {
+        normal: 'Write something unhurried...',
+        slam: 'Drop a heavy Slam note...',
+        whisper: 'Write a frosted Whisper...',
+        resonate: 'Write a resonant italic line...'
+      };
+      messageInput.placeholder = hints[tone];
+    }
+
+    let sendHoldTimer = null;
+    let isHoldingSend = false;
+    let startX = 0, startY = 0;
+    let gestureMode = 'normal';
+    let lastSendTap = 0;
+    let singleTapTimer = null;
+
+    sendBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      sendBtn.setPointerCapture(e.pointerId);
+      startX = e.clientX;
+      startY = e.clientY;
+      gestureMode = state.selectedTone;
+      isHoldingSend = false;
+
+      sendHoldTimer = setTimeout(() => {
+        isHoldingSend = true;
+        gestureHud.classList.remove('hidden');
+        if (navigator.vibrate) navigator.vibrate(12);
+      }, 175);
+    });
+
+    sendBtn.addEventListener('pointermove', (e) => {
+      if (!isHoldingSend) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      let nextMode = state.selectedTone;
+      if (dx < -22 && dy < -22) {
+        nextMode = 'resonate';
+      } else if (dy < -28) {
+        nextMode = 'slam';
+      } else if (dx < -28) {
+        nextMode = 'whisper';
+      } else {
+        nextMode = 'normal';
+      }
+
+      if (nextMode !== gestureMode) {
+        gestureMode = nextMode;
+        if (navigator.vibrate) navigator.vibrate(12);
+        updateHudStyles();
+      }
+    });
+
+    sendBtn.addEventListener('pointerup', () => {
+      clearTimeout(sendHoldTimer);
+      gestureHud.classList.add('hidden');
+
+      if (isHoldingSend) {
+        isHoldingSend = false;
+        sendMessage(gestureMode);
+        gestureMode = 'normal';
+        updateHudStyles();
+        return;
+      }
+
+      // Quick Tap (selected tone) vs Double-Tap (Resonate)
+      const now = Date.now();
+      if (now - lastSendTap < 300) {
+        clearTimeout(singleTapTimer);
+        lastSendTap = 0;
+        sendMessage('resonate');
+      } else {
+        lastSendTap = now;
+        singleTapTimer = setTimeout(() => {
+          sendMessage(state.selectedTone);
+          lastSendTap = 0;
+        }, 210);
+      }
+    });
+
+    messageInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendMessage(state.selectedTone);
+      }
+    });
+
+    function updateHudStyles() {
+      const apply = (el, active) => {
+        el.style.background = active ? 'var(--accent)' : 'var(--surface-solid)';
+        el.style.color = active ? 'var(--btn-ink)' : 'var(--ink)';
+        el.style.transform = active ? 'scale(1.08)' : 'scale(1)';
+      };
+      apply(hudSlam, gestureMode === 'slam');
+      apply(hudWhisper, gestureMode === 'whisper');
+      apply(hudResonate, gestureMode === 'resonate');
+    }
+
+    /* ------------------------------------------------------------------------
+       8. TRUE TEXT LIFT-OFF & MESSAGE STREAM RENDERING
+       ------------------------------------------------------------------------ */
+    function sendMessage(mode) {
+      const text = messageInput.value.trim();
+      if (!text) return;
+
+      const inputRect = messageInput.getBoundingClientRect();
+      messageInput.value = '';
+
+      const msg = {
+        id: 'm-' + Date.now(),
+        sender: 'me',
+        name: 'You',
+        mode,
+        text,
+        time: formatTime(),
+        revealed: mode !== 'whisper',
+        reacted: false,
+        replyTo: state.replyTo ? { ...state.replyTo } : null
+      };
+      clearReply();
+      state.messages.push(msg);
+
+      // Append hidden bubble to measure exact final landing position
+      const el = createMessageElement(msg);
+      el.style.opacity = '0';
+      messageStream.appendChild(el);
+      messageStream.scrollTop = messageStream.scrollHeight;
+
+      const targetRect = el.querySelector('.msg-bubble').getBoundingClientRect();
+
+      // Clone text at exact input coordinates for True Text Lift-Off
+      const flyer = document.createElement('div');
+      flyer.className = `fixed px-3.5 py-2 rounded-2xl pointer-events-none truncate max-w-[260px] shadow-sm ${mode === 'resonate' || mode === 'whisper' ? 'font-serif-ed italic text-[17px]' : 'text-[13.5px]'}`;
+      flyer.style.left = `${inputRect.left + 8}px`;
+      flyer.style.top = `${inputRect.top + 3}px`;
+      flyer.style.background = 'var(--bubble-me)';
+      flyer.style.border = '1px solid var(--bubble-me-border)';
+      flyer.style.color = 'var(--ink)';
+      flyer.style.zIndex = '60';
+      flyer.textContent = text;
+      document.body.appendChild(flyer);
+
+      AudioEngine.playLiftOff();
+
+      const dx = targetRect.left - (inputRect.left + 8);
+      const dy = targetRect.top - (inputRect.top + 3);
+
+      const anim = flyer.animate([
+        { transform: 'translate(0px, 0px) scale(0.95)', opacity: 0.96 },
+        { transform: `translate(${dx * 0.45}px, ${dy * 0.65 - 16}px) scale(1.03)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(${dx}px, ${dy}px) scale(1)`, opacity: 0.9 }
+      ], {
+        duration: mode === 'slam' ? 270 : 350,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+      });
+
+      anim.onfinish = () => {
+        flyer.remove();
+        el.style.opacity = '1';
+
+        if (mode === 'slam') {
+          el.classList.add('anim-slam');
+          AudioEngine.playSlam();
+          if (navigator.vibrate) navigator.vibrate(45);
+          messageStream.classList.remove('canvas-recoil');
+          void messageStream.offsetWidth;
+          messageStream.classList.add('canvas-recoil');
+        } else if (mode === 'resonate') {
+          AudioEngine.playChime(659.25);
+          if (navigator.vibrate) navigator.vibrate([12, 32, 12]);
+        } else if (mode === 'whisper') {
+          el.classList.add('anim-glide');
+          AudioEngine.playChime(493.88);
+          if (navigator.vibrate) navigator.vibrate(10);
+        } else {
+          el.classList.add('anim-glide');
+          if (navigator.vibrate) navigator.vibrate(10);
+        }
+      };
+
+      scheduleFriendReply(mode);
+    }
+
+    function renderAllMessages() {
+      messageStream.innerHTML = '';
+      state.messages.forEach(m => messageStream.appendChild(createMessageElement(m)));
+      messageStream.scrollTop = messageStream.scrollHeight;
+    }
+
+    function createMessageElement(msg) {
+      const isMe = msg.sender === 'me';
+      const row = document.createElement('div');
+      row.className = `relative flex flex-col ${isMe ? 'items-end' : 'items-start'}`;
+
+      const toneTag = msg.mode !== 'normal'
+        ? `<span class="text-[9px] uppercase tracking-[0.14em] ml-1.5" style="color: var(--accent);">${msg.mode}</span>`
+        : '';
+
+      const quoteHtml = msg.replyTo ? `
+        <div class="mb-1.5 pl-2.5 py-1 border-l-2 text-[11px] opacity-70 truncate max-w-full" style="border-color: var(--accent);">
+          <span class="font-medium">${escapeHtml(msg.replyTo.name)}:</span> ${escapeHtml(msg.replyTo.text)}
+        </div>
+      ` : '';
+
+      let bodyHtml = '';
+      if (msg.mode === 'resonate') {
+        const chars = msg.text.split('').map((c, i) =>
+          `<span class="res-char" style="animation-delay: ${i * 22}ms">${c === ' ' ? '&nbsp;' : escapeHtml(c)}</span>`
+        ).join('');
+        bodyHtml = `<p class="font-serif-ed italic text-[21px] leading-snug">${chars}</p>`;
+      } else if (msg.mode === 'whisper') {
+        bodyHtml = `
+          <p class="whisper-veil font-serif-ed italic text-[19px] leading-snug">${escapeHtml(msg.text)}</p>
+          <span class="whisper-hint block mt-1 text-[9px] uppercase tracking-[0.14em] opacity-45">${msg.revealed ? 'whisper revealed' : 'tap to unblur'}</span>
+        `;
+      } else {
+        bodyHtml = `<p class="text-[13.5px] leading-relaxed">${escapeHtml(msg.text)}</p>`;
+      }
+
+      row.innerHTML = `
+        <div class="flex items-center px-1 mb-1">
+          <span class="font-serif-ed italic text-[13px] opacity-60">${isMe ? 'You' : msg.name} · ${msg.time}</span>
+          ${toneTag}
+        </div>
+        <div class="relative w-full flex ${isMe ? 'justify-end' : 'justify-start'} items-center">
+          <!-- Swipe-Right Reply Indicator -->
+          <div class="reply-indicator absolute left-0 opacity-0 transition-opacity pointer-events-none flex items-center justify-center w-7 h-7 rounded-full border" style="border-color: var(--accent); color: var(--accent); background: var(--surface-solid);">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
+          </div>
+
+          <div class="msg-bubble relative overflow-hidden max-w-[84%] px-4 py-2.5 rounded-2xl ${isMe ? 'rounded-br-sm' : 'rounded-bl-sm'} border backdrop-blur-md cursor-pointer ${msg.revealed ? 'whisper-revealed' : ''}"
+               style="background: ${isMe ? 'var(--bubble-me)' : 'var(--bubble-them)'}; border-color: ${isMe ? 'var(--bubble-me-border)' : 'var(--bubble-them-border)'};">
+            <div class="shimmer-veil"></div>
+            ${quoteHtml}
+            ${bodyHtml}
+            <!-- Subtle Glowing Reaction Mark -->
+            <span class="react-mark ${msg.reacted ? '' : 'hidden'} absolute bottom-1.5 right-2 w-1.5 h-1.5 rounded-full" style="background: var(--accent); box-shadow: 0 0 8px var(--accent);"></span>
+          </div>
+        </div>
+      `;
+
+      const bubble = row.querySelector('.msg-bubble');
+      const replyIcon = row.querySelector('.reply-indicator');
+
+      // 1) Tap Whisper to reveal + Double-Tap Reaction Shimmer
+      let lastTap = 0;
+      bubble.addEventListener('click', () => {
+        if (bubble.dataset.swiped === '1') {
+          bubble.dataset.swiped = '0';
+          return;
+        }
+        const now = Date.now();
+        if (msg.mode === 'whisper' && !msg.revealed) {
+          msg.revealed = true;
+          bubble.classList.add('whisper-revealed');
+          const hint = bubble.querySelector('.whisper-hint');
+          if (hint) hint.textContent = 'whisper revealed';
+          AudioEngine.playChime(523.25);
+          return;
+        }
+
+        if (now - lastTap < 330) {
+          lastTap = 0;
+          msg.reacted = true;
+          bubble.querySelector('.react-mark').classList.remove('hidden');
+
+          bubble.classList.remove('anim-react');
+          void bubble.offsetWidth;
+          bubble.classList.add('anim-react');
+
+          const shimmer = bubble.querySelector('.shimmer-veil');
+          shimmer.classList.remove('shimmer-run');
+          void shimmer.offsetWidth;
+          shimmer.classList.add('shimmer-run');
+
+          AudioEngine.playChime(783.99);
+          if (navigator.vibrate) navigator.vibrate(14);
+        } else {
+          lastTap = now;
+        }
+      });
+
+      // 2) Swipe Right to Reply (Touch & Mouse with Spring Resistance)
+      let swipeStartX = 0, swipeStartY = 0, swiping = false, pullX = 0;
+
+      bubble.addEventListener('pointerdown', (e) => {
+        swipeStartX = e.clientX;
+        swipeStartY = e.clientY;
+        swiping = true;
+        pullX = 0;
+        bubble.style.transition = 'none';
+      });
+
+      bubble.addEventListener('pointermove', (e) => {
+        if (!swiping) return;
+        const dx = e.clientX - swipeStartX;
+        const dy = Math.abs(e.clientY - swipeStartY);
+        if (dx > 8 && dx > dy) {
+          // Spring resistance curve
+          pullX = Math.min(68, dx * 0.58);
+          bubble.style.transform = `translateX(${pullX}px)`;
+          replyIcon.style.opacity = Math.min(1, pullX / 44).toFixed(2);
+          bubble.dataset.swiped = '1';
+        }
+      });
+
+      const endSwipe = () => {
+        if (!swiping) return;
+        swiping = false;
+        bubble.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+        bubble.style.transform = 'translateX(0px)';
+        replyIcon.style.opacity = '0';
+
+        if (pullX >= 42) {
+          attachReply(msg);
+          if (navigator.vibrate) navigator.vibrate(16);
+        }
+        pullX = 0;
+      };
+
+      bubble.addEventListener('pointerup', endSwipe);
+      bubble.addEventListener('pointercancel', endSwipe);
+      bubble.addEventListener('pointerleave', endSwipe);
+
+      return row;
+    }
+
+    function attachReply(msg) {
+      state.replyTo = { name: msg.sender === 'me' ? 'You' : msg.name, text: msg.text };
+      document.getElementById('replyAuthor').textContent = state.replyTo.name;
+      document.getElementById('replySnippet').textContent = state.replyTo.text;
+      document.getElementById('replyBar').classList.remove('hidden');
+      messageInput.focus();
+    }
+
+    function clearReply() {
+      state.replyTo = null;
+      document.getElementById('replyBar').classList.add('hidden');
+    }
+
+    /* ------------------------------------------------------------------------
+       9. LIVE INK TOGGLE & SIMULATED FRIEND REPLIES
+       ------------------------------------------------------------------------ */
+    function toggleLiveInk() {
+      state.liveInk = !state.liveInk;
+      updateLiveInkUI();
+      showToast(state.liveInk ? 'Live Ink enabled' : 'Live Ink paused');
+    }
+
+    function updateLiveInkUI() {
+      const btn = document.getElementById('liveInkBtn');
+      const dot = document.getElementById('liveInkDot');
+      if (state.liveInk) {
+        btn.style.borderColor = 'var(--accent)';
+        btn.style.background = 'rgba(var(--accent-rgb), 0.12)';
+        btn.style.color = 'var(--accent)';
+        dot.style.background = 'var(--accent)';
+      } else {
+        btn.style.borderColor = 'var(--border)';
+        btn.style.background = 'transparent';
+        btn.style.color = 'var(--ink-muted)';
+        dot.style.background = 'var(--ink-muted)';
+      }
+    }
+
+    let replyTimer = null;
+    function scheduleFriendReply(trigger, extra = '') {
+      clearTimeout(replyTimer);
+      const responses = {
+        slam:     { sender: 'aarav', name: 'Aarav', mode: 'normal',   text: 'Felt that Slam through the whole room.' },
+        whisper:  { sender: 'maya',  name: 'Maya',  mode: 'whisper',  text: 'Keeping it quiet… love how soft the frosted ink feels.' },
+        resonate: { sender: 'maya',  name: 'Maya',  mode: 'resonate', text: 'That italic wave landed like poetry.' },
+        knock:    { sender: extra === 'Aarav' ? 'aarav' : 'maya', name: extra || 'Maya', mode: 'normal', text: 'Heard the wood knock—right here with you.' },
+        blend:    { sender: 'maya',  name: 'Maya',  mode: 'resonate', text: 'Our auras just blended into one.' },
+        normal:   { sender: 'aarav', name: 'Aarav', mode: 'normal',   text: 'Honestly, this feels calmer than any chat app I own.' }
+      };
+      const pick = responses[trigger] || responses.normal;
+
+      replyTimer = setTimeout(() => {
+        if (state.liveInk) {
+          streamLiveInkWords(pick);
+        } else {
+          pushFriendMsg(pick);
+        }
+      }, 900);
+    }
+
+    function streamLiveInkWords(pick) {
+      const box = document.getElementById('liveInkPreview');
+      const nameEl = document.getElementById('liveInkName');
+      const wordsEl = document.getElementById('liveInkWords');
+
+      nameEl.textContent = pick.name;
+      wordsEl.textContent = '';
+      box.classList.remove('hidden');
+      messageStream.scrollTop = messageStream.scrollHeight;
+
+      const words = pick.text.split(' ');
+      let idx = 0;
+      const timer = setInterval(() => {
+        wordsEl.textContent += (idx === 0 ? '' : ' ') + words[idx];
+        idx++;
+        if (idx >= words.length) {
+          clearInterval(timer);
+          setTimeout(() => {
+            box.classList.add('hidden');
+            pushFriendMsg(pick);
+          }, 340);
+        }
+      }, 170);
+    }
+
+    function pushFriendMsg(pick) {
+      const msg = {
+        id: 'r-' + Date.now(),
+        sender: pick.sender,
+        name: pick.name,
+        mode: pick.mode,
+        text: pick.text,
+        time: formatTime(),
+        revealed: pick.mode !== 'whisper',
+        reacted: false
+      };
+      state.messages.push(msg);
+      const el = createMessageElement(msg);
+      el.classList.add('anim-glide');
+      messageStream.appendChild(el);
+      messageStream.scrollTop = messageStream.scrollHeight;
+    }
+
+    /* ------------------------------------------------------------------------
+       10. UTILITIES & INIT
+       ------------------------------------------------------------------------ */
+    function formatTime() {
+      return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const slot = document.getElementById('toastSlot');
+      slot.innerHTML = `
+        <div class="toast-anim px-3.5 py-1.5 rounded-full border backdrop-blur-xl text-[11px] font-medium tracking-wide whitespace-nowrap shadow-lg" style="background: var(--surface-solid); border-color: var(--border); color: var(--ink);">
+          ${escapeHtml(msg)}
+        </div>
+      `;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { slot.innerHTML = ''; }, 2400);
+    }
+
+    window.addEventListener('resize', resizeAuraCanvas);
+    window.addEventListener('DOMContentLoaded', () => {
+      resizeAuraCanvas();
+      selectToneChip('normal');
+      updateLiveInkUI();
+      renderAllMessages();
+      requestAnimationFrame(animateCanvas);
+    });
+  </script>
+</body>
+</html>

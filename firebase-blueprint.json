@@ -1,0 +1,358 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Koto Chat user profile with display details, username handle, visible phone number, and preferred theme.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID matching request.auth.uid."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name (1-80 chars)."
+        },
+        "username": {
+          "type": "string",
+          "description": "Unique @username handle (2-32 chars)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "User phone number visible to contacts."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile avatar URL."
+        },
+        "preferredTheme": {
+          "type": "string",
+          "description": "Active theme ID.",
+          "enum": ["linen", "midnight", "matcha", "dusk"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["uid", "displayName", "preferredTheme", "createdAt", "updatedAt"]
+    },
+    "UserDirectoryEntry": {
+      "title": "UserDirectoryEntry",
+      "description": "Authenticated user directory entry keyed by normalized @username or phone number so real users can discover and connect with each other.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Authenticated user UID who owns this directory entry."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name (1-80 chars)."
+        },
+        "username": {
+          "type": "string",
+          "description": "Normalized @username handle (2-32 chars)."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Formatted phone number visible to contacts (0-40 chars)."
+        },
+        "inviteCode": {
+          "type": "string",
+          "description": "Shareable personal invite code (4-20 chars)."
+        },
+        "roomId": {
+          "type": "string",
+          "description": "Deterministic Firestore room ID for direct chat with this user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "displayName",
+        "username",
+        "phoneNumber",
+        "inviteCode",
+        "roomId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SyncedContact": {
+      "title": "SyncedContact",
+      "description": "A device or manually synced phone contact stored in the user's private Firebase Contacts subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Authenticated user UID who owns this contact entry."
+        },
+        "contactName": {
+          "type": "string",
+          "description": "Contact display name (1-80 chars)."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Formatted phone number (4-40 chars)."
+        },
+        "normalizedPhone": {
+          "type": "string",
+          "description": "Normalized digits-only phone identifier (4-20 chars)."
+        },
+        "isRegisteredOnKoto": {
+          "type": "boolean",
+          "description": "Whether this contact is active in Koto Chat."
+        },
+        "invitedCount": {
+          "type": "integer",
+          "description": "Number of times an invite was sent to this contact."
+        },
+        "roomId": {
+          "type": "string",
+          "description": "Optional deterministic Firestore room ID associated with this phone number."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "contactName",
+        "phoneNumber",
+        "normalizedPhone",
+        "isRegisteredOnKoto",
+        "invitedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "A 1-on-1 direct message channel or multi-user shared group.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Room or conversation partner title (1-80 chars)."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Subtitle, @username, or phone number (1-120 chars)."
+        },
+        "roomKind": {
+          "type": "string",
+          "description": "Conversation kind: direct message or group.",
+          "enum": ["dm", "loft"]
+        },
+        "themeId": {
+          "type": "string",
+          "description": "Mood-synced theme for this room.",
+          "enum": ["linen", "midnight", "matcha", "dusk"]
+        },
+        "inviteCode": {
+          "type": "string",
+          "description": "Normalized phone number, @username code, or shareable room code (4-20 chars)."
+        },
+        "allowJoin": {
+          "type": "boolean",
+          "description": "Whether other authenticated users can join via inviteCode, username, or phone number."
+        },
+        "hasCompanionBots": {
+          "type": "boolean",
+          "description": "Whether sample companion bots participate in this room (false for all new real-user chats)."
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "UID of the user who created the room."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list of member UIDs (1-20)."
+        },
+        "readByUids": {
+          "type": "array",
+          "description": "Bounded list of member UIDs who have read the latest message."
+        },
+        "lastMessageText": {
+          "type": "string",
+          "description": "Preview snippet of the most recent message."
+        },
+        "lastMessageSenderName": {
+          "type": "string",
+          "description": "Display name of the sender of the most recent message."
+        },
+        "lastMessageMode": {
+          "type": "string",
+          "description": "Kinetic delivery mode of the most recent message.",
+          "enum": ["normal", "slam", "whisper", "resonate"]
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages sent in the room."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "roomKind",
+        "themeId",
+        "inviteCode",
+        "allowJoin",
+        "hasCompanionBots",
+        "ownerUid",
+        "memberUids",
+        "readByUids",
+        "lastMessageText",
+        "lastMessageSenderName",
+        "lastMessageMode",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "A kinetic chat message inside a Koto room with delivery mode, reply quote, reaction state, and read receipts.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "description": "ID of the parent room."
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Authenticated user UID who dispatched this document write."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Persona or user identifier."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Sender display name."
+        },
+        "mode": {
+          "type": "string",
+          "description": "Kinetic delivery tone.",
+          "enum": ["normal", "slam", "whisper", "resonate"]
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content (1-2000 chars)."
+        },
+        "replyToName": {
+          "type": "string",
+          "description": "Optional quoted reply author name."
+        },
+        "replyToText": {
+          "type": "string",
+          "description": "Optional quoted reply text snippet."
+        },
+        "whisperRevealed": {
+          "type": "boolean",
+          "description": "Whether a frosted Whisper message has been unblurred."
+        },
+        "reacted": {
+          "type": "boolean",
+          "description": "Whether a luminous ink shimmer reaction has been added."
+        },
+        "reactionCount": {
+          "type": "integer",
+          "description": "Number of double-tap shimmer reactions."
+        },
+        "seenByNames": {
+          "type": "array",
+          "description": "Bounded list of display names who have seen this message."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized bounded list of room member UIDs for zero-lookup rule evaluation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "roomId",
+        "ownerUid",
+        "senderId",
+        "senderName",
+        "mode",
+        "text",
+        "whisperRevealed",
+        "reacted",
+        "reactionCount",
+        "seenByNames",
+        "memberUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile documents isolated strictly to request.auth.uid == userId."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/SyncedContact" },
+      "description": "User's private cloud-synced phone contacts and friend invite state."
+    },
+    "/directory/{lookupKey}": {
+      "schema": { "$ref": "#/entities/UserDirectoryEntry" },
+      "description": "Lookup directory keyed by @username or phone number so authenticated users can find and chat with friends."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Chat rooms and 1-on-1 conversations accessible to members in memberUids."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Kinetic messages inside a room scoped to memberUids."
+    }
+  }
+}
