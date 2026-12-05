@@ -1,6 +1,6 @@
 {
-  "name": "Koto Chat",
-  "description": "An editorial kinetic chat loft with mood-synced ambient soundtracks, tactile message physics, live ink streaming, and touch aura blending.",
+  "name": "HiFi",
+  "description": "HiFi — expressive real-time messaging with mood-synced soundtracks, live font styles, and instant connection via phone, @username, or QR code.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

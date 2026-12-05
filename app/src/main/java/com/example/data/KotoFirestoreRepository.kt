@@ -1053,7 +1053,7 @@ class KotoFirestoreRepository(
             }
             val senderName = currentUserDisplayName()
             val welcomeText = if (markInvited) {
-                "Invited $resolvedName ($formattedPhone) to chat on KŌTO."
+                "Invited $resolvedName ($formattedPhone) to chat on HiFi."
             } else {
                 "Say hi to $resolvedName"
             }

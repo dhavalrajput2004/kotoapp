@@ -318,7 +318,7 @@ private fun KotoActiveRoomStage(
 
         Column(modifier = Modifier.fillMaxSize()) {
             KotoHeader(
-                roomTitle = activeRoom?.title ?: "KŌTO",
+                roomTitle = activeRoom?.title ?: "HiFi",
                 roomSubtitle = activeRoom?.subtitle ?: "online",
                 inviteCode = activeRoom?.inviteCode.orEmpty(),
                 hasCompanionBots = activeRoom?.hasCompanionBots ?: false,

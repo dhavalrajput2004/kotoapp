@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Koto Chat"
+rootProject.name = "HiFi"
 
 include(":app")

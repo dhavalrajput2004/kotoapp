@@ -8,6 +8,7 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -67,6 +68,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
@@ -138,19 +140,31 @@ fun KotoEditorialInboxContent(
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                // Top Row: KŌTO Title + Clickable User Profile & QR Pill + Sign Out
+                // Top Row: HiFi Branded Icon + Title + Clickable User Profile & QR Pill + Sign Out
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = stringResource(R.string.brand_title),
-                        fontFamily = InstrumentSerifFontFamily,
-                        fontSize = 28.sp,
-                        letterSpacing = 0.14.em,
-                        color = palette.ink
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(R.drawable.hifi_icon_fg),
+                            contentDescription = stringResource(R.string.app_name),
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                        )
+                        Text(
+                            text = stringResource(R.string.brand_title),
+                            fontFamily = InstrumentSerifFontFamily,
+                            fontSize = 28.sp,
+                            letterSpacing = 0.08.em,
+                            color = palette.ink
+                        )
+                    }
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -912,7 +926,7 @@ private fun KotoAddPersonDialog(
     fun launchSmsOrShareInvite(targetPhone: String, targetName: String) {
         val cleanPhone = targetPhone.trim()
         val displayFriend = targetName.trim().ifBlank { cleanPhone }
-        val inviteMessage = "Hey $displayFriend! Chat with me on KŌTO (${userProfile.displayName}). " +
+        val inviteMessage = "Hey $displayFriend! Chat with me on HiFi (${userProfile.displayName}). " +
             "Add my handle @${userProfile.username}, invite code ${userProfile.personalInviteCode}, or phone $cleanPhone."
 
         onInviteByPhone(cleanPhone, targetName, false)

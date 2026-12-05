@@ -279,13 +279,13 @@ fun KotoProfileAndQrDialog(
 
     fun sharePersonalInvite() {
         val phonePart = if (phoneInput.isNotBlank()) " or phone ${phoneInput.trim()}" else ""
-        val shareText = "Chat with me on KŌTO (${userProfile.displayName})!\n" +
+        val shareText = "Chat with me on HiFi (${userProfile.displayName})!\n" +
             "Add my handle @$cleanHandle, invite code ${userProfile.personalInviteCode}$phonePart."
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, shareText)
         }
-        context.startActivity(Intent.createChooser(intent, "Share KŌTO Profile Card"))
+        context.startActivity(Intent.createChooser(intent, "Share HiFi Profile Card"))
     }
 
     AlertDialog(
@@ -461,10 +461,10 @@ fun KotoRoomQrDialog(
                         type = "text/plain"
                         putExtra(
                             Intent.EXTRA_TEXT,
-                            "Join my chat \"$roomTitle\" on KŌTO with invite code: $safeCode"
+                            "Join my chat \"$roomTitle\" on HiFi with invite code: $safeCode"
                         )
                     }
-                    context.startActivity(Intent.createChooser(shareIntent, "Share KŌTO Chat QR"))
+                    context.startActivity(Intent.createChooser(shareIntent, "Share HiFi Chat QR"))
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = palette.accent,
